@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영어 수업 웹페이지 모음</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1630);--ink:light-dark(#17203a,#eef2ff);--sub:light-dark(#505a75,#b4bfdf);--band:light-dark(#1d4ab8,#16307c);--line:light-dark(#c3cde6,#3a4a7c);--blue:light-dark(#1d4ab8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR",sans-serif;word-break:keep-all}
+header{background:var(--band);color:#fff;padding:44px 16px 36px}header>*,main{max-width:1040px;margin:auto}
+h1,h2{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15}h1{font-size:clamp(32px,7vw,50px)}header p{margin-top:10px}
+main{padding:24px 16px 70px}.f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.f button{font:inherit;min-height:46px;padding:6px 18px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;cursor:pointer}.f button[aria-pressed=true]{background:#1d4ab8;border-color:#1d4ab8;color:#fff}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:24px}
+#list a{display:block;color:inherit;text-decoration:none;border:2px solid var(--line);border-radius:18px;overflow:hidden}#list a:hover{border-color:var(--blue)}
+#list img{display:block;width:100%;height:auto}.b{padding:16px 18px 20px}h2{font-size:26px;margin:0 0 4px}.b p{margin:8px 0}.s{color:var(--sub);font-size:15px}
+:focus-visible{outline:3px solid #ff9d73;outline-offset:2px}
+</style></head><body>
+<header><h1>영어 수업 웹페이지 모음</h1><p>중학교 영어 수업에서 쓰는 복습 페이지와 활동을 모았습니다.</p></header>
+<main><div class="f" id="f" aria-label="학년 고르기"></div><div id="list"></div></main>
+<script src="pages.js"></script>
+<script>
+let g="전체";const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+function draw(){const f=document.getElementById("f"),l=document.getElementById("list");f.replaceChildren(...["전체",...new Set(PAGES.map(p=>p.grade))].map(n=>{const b=el("button","",n);b.setAttribute("aria-pressed",n===g);b.onclick=()=>{g=n;draw()};return b}));
+l.replaceChildren(...PAGES.filter(p=>g==="전체"||p.grade===g).map(p=>{const a=el("a"),b=el("div","b");a.href=p.folder+"/";if(p.thumb){const i=el("img");i.src=p.folder+"/"+p.thumb;i.alt="";a.append(i)}
+b.append(el("h2","",p.title),el("p","s",[p.grade,p.unit,p.date].join(" · ")),el("p","",p.goal),el("p","s","영역: "+p.skills.join(", ")),el("p","s","학습 도움: "+p.support));a.append(b);return a}))}
+draw();
+</script></body></html>
