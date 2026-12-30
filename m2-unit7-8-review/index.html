@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중2 영어 시험 복습</title>
+<meta name="claude:search" content="중학교 2학년 영어 시험 복습 웹페이지. 7단원 추위를 이기는 동물들과 8단원 똑똑한 소비의 단어, 문장 배열, 쉬운 글 읽기, 종합 퀴즈를 한 문제씩 풀며 복습한다. 문법은 7단원 so ~ that과 분사를 다룬다. 주어와 동사에 덩어리를 붙여 가는 문장 쌓기 연습이 있다.">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1630);--ink:light-dark(#17203a,#eef2ff);--sub:light-dark(#505a75,#b4bfdf);--blue:light-dark(#1d4ab8,#8fb0ff);--band:light-dark(#1d4ab8,#16307c);--sky:light-dark(#e6edff,#1b2850);--rose:light-dark(#ffe3dc,#4a2a33);--or:light-dark(#b8430a,#ffab7a);--line:light-dark(#c3cde6,#3a4a7c);--ok:light-dark(#0b6b45,#7fe0b1);--okb:light-dark(#dcf5e8,#12402f);--btn:light-dark(#1d4ab8,#3f68d8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:32px}h3{font-size:23px;margin:34px 0 10px}p{margin:8px 0}
+.en{font-family:Andika,"Noto Sans KR",sans-serif;font-size:1.15em;line-height:1.5}
+.sub{color:var(--sub);font-size:16px}
+main{max-width:820px;margin:0 auto;padding:26px 16px 90px}
+button,.go{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 16px;touch-action:manipulation}
+.go{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700;text-decoration:none;display:inline-block}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--band);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 max(6px,calc(50% - 410px))}
+nav a{color:#fff;text-decoration:none;text-align:center;padding:12px 0;font-size:17px;border-bottom:5px solid transparent}
+nav a[aria-current]{border-color:#ffb08f;font-weight:700}
+</style>
+<nav aria-label="메뉴"><a href="#home">처음</a><a href="#words">단어</a><a href="#grammar">문법</a><a href="#build">문장</a><a href="#read">읽기</a><a href="#check">퀴즈</a></nav>
+
+<style>
+.hero{background:var(--band);color:#fff;padding:26px 16px 30px}
+.hero>div{max-width:820px;margin:auto}
+.hero h1{font-size:clamp(32px,8vw,48px);line-height:1.08}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.pick button{padding:0;overflow:hidden;text-align:left;border:4px solid transparent;background:#fff;color:#17203a;border-radius:16px;display:flex;flex-direction:column}
+.pick button[aria-pressed=true]{border-color:#ffb08f}
+.pick svg{display:block;width:100%;height:auto}
+.pick b{display:block;padding:8px 12px 0;font:400 21px/1.2 Jua,sans-serif}
+.pick span{display:block;padding:2px 12px 10px;font-size:15px;color:#505a75}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--blue);border-radius:14px;overflow:hidden;margin:14px 0 20px}
+.seg button{border:0;border-radius:0;font-weight:700;color:var(--blue);padding:6px}
+.seg button[aria-pressed=true]{background:var(--btn);color:#fff}
+.plan{display:grid;gap:12px;padding:0;margin:16px 0;list-style:none}
+.plan a{display:grid;grid-template-columns:1fr auto;gap:4px 12px;color:inherit;text-decoration:none;background:var(--sky);border-radius:14px;padding:14px 16px}
+.plan b{font-size:20px}.plan .n{color:var(--blue);font-weight:700}
+.bar{grid-column:1/-1;height:10px;border-radius:9px;background:var(--bg);overflow:hidden}.bar i{display:block;height:100%;background:var(--or);border-radius:9px}
+</style>
+<div class="hero" id="hero"><div>
+<h1>중2 영어 시험 복습</h1>
+<p>공부할 단원을 누르고, 단어부터 차례로 해 봐요.</p>
+<div class="pick">
+<button data-a="unit" data-v="u7" aria-pressed="true">
+<svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#173a94"/><path d="M0 38q80-38 160 0t160-6v30q-80 34-160 0T0 72z" fill="#7fe0c4" opacity=".75"/><path d="M0 118h320v52H0z" fill="#e6f1ff"/><path d="m210 118 34-46 24 22 20-14 32 38z" fill="#9dbcff"/><path d="M62 132q-6-50 44-54 60-10 88 14 14 12 12 40h-26l-4-18h-46l-4 18H98l-6-16-6 16z" fill="#fff"/><circle cx="76" cy="84" r="25" fill="#fff"/><circle cx="60" cy="64" r="8" fill="#fff"/><circle cx="93" cy="63" r="8" fill="#fff"/><ellipse cx="62" cy="93" rx="13" ry="10" fill="#e6f1ff"/><circle cx="55" cy="89" r="5" fill="#17203a"/><circle cx="70" cy="79" r="3.5" fill="#17203a"/><path d="M80 105q20 14 40-4l6 10q-24 20-52 4z" fill="#f26b3a"/></svg>
+<b>7단원</b><span>Animals in Cold Places</span></button>
+<button data-a="unit" data-v="u8" aria-pressed="false">
+<svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#ffd3c7"/><path d="M118 0h28l-8 170h-32z" fill="#8a4b2c"/><path d="M134 60 220 26l4 10-90 40z" fill="#8a4b2c"/><path d="M218 30q34-22 52 4-30 18-52-4zM206 38q10 34 42 30-6-32-42-30z" fill="#2f8f6b"/><ellipse cx="96" cy="118" rx="36" ry="40" fill="#8b98b8"/><circle cx="54" cy="52" r="19" fill="#8b98b8"/><circle cx="124" cy="52" r="19" fill="#8b98b8"/><circle cx="54" cy="52" r="10" fill="#ffe3dc"/><circle cx="124" cy="52" r="10" fill="#ffe3dc"/><circle cx="89" cy="66" r="33" fill="#a4b0cc"/><ellipse cx="89" cy="70" rx="8" ry="12" fill="#17203a"/><circle cx="74" cy="60" r="4" fill="#17203a"/><circle cx="104" cy="60" r="4" fill="#17203a"/><path d="M112 104q22-4 30 6l-6 10q-14-4-26 0z" fill="#a4b0cc"/><path d="m196 92 16-14h76v66h-76l-16-14z" fill="#1d4ab8"/><circle cx="210" cy="111" r="6" fill="#ffd3c7"/><text x="251" y="124" text-anchor="middle" font-family="Jua,sans-serif" font-size="34" fill="#fff">$55</text></svg>
+<b>8단원</b><span>Clever Spending</span></button>
+</div></div></div>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tools button[aria-pressed=true]{background:var(--rose);border-color:var(--or)}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:0 24px;border-top:2px solid var(--line)}
+.w{border:0;border-bottom:1px solid var(--line);border-radius:0;display:grid;grid-template-columns:1fr 1fr;gap:0 10px;text-align:left;align-items:baseline;padding:10px 4px}
+.w .en{font-weight:700;color:var(--blue);font-size:21px}.w small{grid-column:1/-1;color:var(--sub);font-size:15px}
+.w .hid{color:transparent;background:var(--sky);border-radius:8px}
+.q{background:var(--sky);border-radius:18px;padding:18px 16px;margin:16px 0}
+.q .top{display:flex;justify-content:space-between;gap:10px;font-size:16px;color:var(--sub)}
+.q .stem{font-size:22px;font-weight:700;margin:8px 0;line-height:1.45}
+.q .stem .en{font-weight:700}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opts button{display:flex;gap:12px;align-items:center;text-align:left;font-size:20px;min-height:56px}
+.opts .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-size:16px;font-weight:700}
+.opts button.good{background:var(--okb);border-color:var(--ok);font-weight:700}
+.opts button.bad{opacity:.65;text-decoration:line-through;border-style:dashed}
+.opts.ox{grid-template-columns:1fr 1fr}.opts.ox button{justify-content:center;font-size:30px}
+.opts button:disabled{cursor:default}
+.fb{background:var(--bg);border-radius:12px;padding:12px 14px;margin:12px 0}
+.fb b{display:block}.fb.y b{color:var(--ok)}.fb.n b{color:var(--or)}
+.gc{padding:16px 0;border-bottom:2px solid var(--line)}
+.gc .f{font-size:21px;font-weight:700;background:var(--rose);border-radius:10px;padding:8px 14px;margin:8px 0}
+.gc h3{margin-top:8px}mark{background:none;color:var(--or);font-weight:700}
+.tall{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end;text-align:center;margin:14px 0}
+.tall i{display:block;background:var(--btn);border-radius:12px 12px 0 0;margin-bottom:6px}.tall div:last-child i{background:var(--or)}
+table{border-collapse:collapse;width:100%;font-size:17px}td,th{padding:9px 6px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--sub);font-weight:500;font-size:15px}
+td .en{font-size:17px}
+@media(max-width:480px){table{font-size:15px}td .en{font-size:15.5px}}
+.st{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:12px 0}.st div{background:var(--sky);border-radius:14px;padding:12px}.st b{display:block;color:var(--sub);font-size:15px}.st i{font:700 30px/1 sans-serif;color:var(--or)}
+@media(max-width:480px){.st{grid-template-columns:1fr;justify-items:stretch}.st i{transform:rotate(90deg);justify-self:center}}
+</style>
+<style>
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.jump button{width:48px;padding:0;font-weight:700}
+.jump button.d{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.jump button[aria-current]{background:var(--btn);border-color:var(--btn);color:#fff}
+.lad{display:grid;gap:8px;margin:16px 0;padding:0;list-style:none}
+.lad li{border-left:8px solid var(--btn);background:var(--sky);border-radius:0 12px 12px 0;padding:10px 14px}
+.lad .en{font-size:22px;display:block}.lad .sub{display:block}
+.lad mark{border-bottom:3px solid}
+.goal{font-size:23px;font-weight:700;line-height:1.45;margin:6px 0}
+.slot{min-height:72px;border-radius:14px;border:3px dashed var(--line);background:var(--bg);padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.slot button.k{background:var(--okb);border-color:var(--ok);border-style:solid}
+.chips{display:flex;flex-wrap:wrap;gap:10px;min-height:52px}
+.slot button,.chips button{font:20px/1.4 Andika,sans-serif;padding:8px 14px;background:var(--bg);border-color:var(--blue)}
+.chips button.u{visibility:hidden}
+.let button{min-width:48px;padding:6px 8px;font-size:23px}.let .gap{width:14px}
+.txt{margin:14px 0;border-top:2px solid var(--line)}
+.ln{padding:11px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:48px 1fr;gap:4px 10px;align-items:start}
+.ln .sp{border:0;background:var(--sky);padding:0;width:48px;min-height:48px;display:grid;place-items:center;color:var(--blue)}
+.ln b{color:var(--or);font-size:15px}.ln .en{font-size:21px;margin:0}.ln .ko{margin:2px 0 0;color:var(--sub)}
+.ln .ko button{min-height:44px;padding:2px 12px;font-size:15px}
+.mt{width:100%;height:auto;display:block;margin:14px 0;border-radius:14px}
+.sc{font:400 54px/1 Jua,sans-serif;color:var(--blue);margin:10px 0}
+.miss{padding:0;list-style:none}.miss li{border-bottom:1px solid var(--line);padding:10px 0}
+</style>
+<main id="app"></main>
+<p class="sub" id="say" role="status" style="text-align:center;padding:0 16px 20px"></p>
+
+<script>
+{
+/* ---------- 단원 내용 ---------- */
+const UN={u7:'7단원',u8:'8단원'};
+const W={u7:[
+['polar bear','북극곰','Polar bears have black skin.','polar = 극지방의'],['fur','털','My dog has soft fur.','ur = ‘어’ 소리'],['tail','꼬리','A fox has a big tail.','ai = ‘에이’ 소리'],['skin','피부','The sun is bad for my skin.','sk + in'],['beard','턱수염','My uncle has a beard.','bear + d'],['scarf','목도리, 스카프','I wear a scarf in winter.','sc + arf'],['name tag','이름표, 명찰','Write your name on the name tag.','name + tag'],['blanket','담요','This blanket is warm.','blan·ket'],['secret','비밀, 비법','This is our secret.','se·cret'],['study','연구','A new study is out.','‘공부하다’라는 뜻도 있어요'],['pretty','꽤; 예쁜','He is pretty tall.','pret·ty'],['survive','살아남다, 생존하다','Animals survive the cold.','sur·vive'],['clear','투명한, 맑은','The water is clear.',''],['sunlight','햇빛','Plants need sunlight.','sun + light'],['reach','~에 닿다','I can reach the top.','ea = ‘이’ 소리'],['take in','~을 흡수하다','Dark colors take in heat.','한 덩어리로 외우기'],['heat','열, 더위','I feel the heat of the sun.','h + eat'],['arctic','북극의','Arctic foxes are white.','arc·tic'],['lose','잃어버리다, 빼앗기다',"Don't lose your ticket.",'‘루즈’ o가 하나'],['through','~을 통해','Look through the window.','끝의 gh는 소리가 없어요'],['icy','얼음처럼 찬','The water is icy.','ice → icy'],['thick','두꺼운','This book is thick.','th + ick'],['fat','지방','Whales have thick fat.',''],['cover','덮다','Snow will cover the road.','cov·er'],['freezing','몹시 추운','It is freezing today.','freeze + ing'],['freeze','얼다, 얼리다','Water can freeze.','ee = ‘이’ 소리'],['breathe','숨 쉬다, 호흡하다','I can breathe well.','breath(숨) + e'],['beat','(심장이) 뛰다','My heart beats fast.','b + eat']],
+u8:[
+['price','가격','The price is too high.','pr + ice'],['cheap','(값이) 싼','This pen is cheap.','ea = ‘이’ 소리'],['compare','비교하다','Compare the two bags.','com·pare'],['amount','(무엇의) 양','a large amount of water','a·mount'],['divide','나누다','Divide 10 by 2.','di·vide'],['pair','한 쌍, 한 켤레','a pair of shoes','pear는 먹는 배'],['per','~당, ~마다','two times per week','per day = 하루에'],['chart','도표, 차트','Look at the chart.','ch + art'],['brochure','(안내) 책자','Read the tour brochure.','ch가 ‘쉬’ 소리'],['tour','여행, 관광','We took a city tour.','‘투어’'],['on vacation','휴가 중인','They are on vacation.','vacation = 휴가, 방학'],['find out','알아내다','Let’s find out the answer.','한 덩어리로 외우기'],['customer','손님, 고객','The customer is happy.','custom + er(사람)'],['receipt','영수증','Here is your receipt.','p는 소리가 없어요'],['refund','환불, 환불하다','I want a refund.','re·fund'],['exchange','교환, 교환하다','Can I exchange this shirt?','ex + change(바꾸다)'],['delivery','배달','The delivery is free.','deliver + y'],['switch','바꾸다','Let’s switch seats.','tch = ‘취’ 소리'],['sweater','스웨터','This sweater is warm.','ea = ‘에’ 소리'],['salty','짠, 짭짤한','The soup is salty.','salt + y'],['silly','우스꽝스러운','He made a silly face.','l이 두 개'],['joke','농담','Tell me a joke.','끝의 e는 소리가 없어요'],['keep track of','~을 기록하다','I keep track of my money.','한 덩어리로 외우기'],['right away','곧바로, 즉시','Call me right away.','한 덩어리로 외우기']]};
+
+/* 문법 문제: 문장, 우리말, 정답, 오답, 힌트, 설명 (8단원은 시험범위에 문법 없음) */
+const G={u7:[
+['The winter sea is ___ cold that you cannot swim there.','겨울 바다는 너무 차가워서 거기에서 수영할 수 없다.','so',['very','too'],'뒤에 that이 있어요. 짝꿍을 떠올려요.','so ~ that = 너무 ~해서 …하다'],
+['The rabbit is so fast ___ it can hide quickly.','토끼는 아주 빨라서 재빨리 숨을 수 있다.','that',['than','to'],'so의 짝꿍이에요.','so + 형용사 + that + 문장'],
+["I was so tired that I ___ walk.",'나는 너무 피곤해서 걸을 수 없었다.',"couldn't",["can't",'could'],'was니까 과거, 그리고 ‘할 수 없었다’예요.',"과거의 ‘할 수 없었다’는 couldn't"],
+['바르게 쓴 문장은?','코끼리는 너무 무거워서 뛰어오를 수 없다.',"The elephant is so heavy that it can't jump.",["The elephant is so that heavy it can't jump.","The elephant is very heavy that it can't jump."],'so → 형용사 → that 순서를 찾아요.','so + heavy + that 순서예요.'],
+['I saw a ___ baby.','나는 자고 있는 아기를 보았다.','sleeping',['slept','sleep'],'‘~하고 있는’이에요.','~하고 있는 → -ing'],
+['Did you see the ___ window?','너는 깨진 창문을 보았니?','broken',['breaking','broke'],'창문이 깨는 게 아니라 깨진 거예요.','‘~된’ → broken (break는 모양이 바뀌어요)'],
+['They ate some ___ eggs.','그들은 삶은 달걀을 먹었다.','boiled',['boiling','boil'],'달걀이 삶아진 거예요.','‘~된’ → -ed'],
+['There are ___ kites in the sky.','하늘에 날고 있는 연들이 있다.','flying',['flew','fly'],'‘~하고 있는’이에요.','~하고 있는 → -ing'],
+['The ___ leaves are brown and yellow.','떨어진 잎들은 갈색과 노란색이다.','fallen',['falling','fell'],'이미 떨어진 잎이에요.','‘떨어진’ → fallen (fall은 모양이 바뀌어요)'],
+['This is an ___ fact.','이것은 흥미로운 사실이다.','interesting',['interested','interest'],'사실이 흥미를 주는 쪽이에요.','감정을 주는 쪽은 -ing'],
+["I'm ___ in animals.",'나는 동물에 관심이 있다.','interested',['interesting','interest'],'내가 느끼는 쪽이에요.','감정을 느끼는 쪽은 -ed'],
+['She watched a ___ movie.','그녀는 지루한 영화를 보았다.','boring',['bored','bore'],'영화가 지루함을 주는 쪽이에요.','감정을 주는 쪽은 -ing'],
+['What does he look ___?','그는 어떻게 생겼니?','like',['at','for'],'외모를 묻는 표현이에요.','What does ~ look like? = 어떻게 생겼니?'],
+['He ___ curly hair.','그는 곱슬머리이다.','has',['is','wears'],'머리, 수염, 털은 ‘가지고 있다’로 말해요.','머리·수염·털 → has'],
+['She is ___ a red cap.','그녀는 빨간 모자를 쓰고 있다.','wearing',['has','wear'],'is 뒤에 와요.','옷·모자 → is wearing']],u8:[]};
+
+/* 문장 쌓기: b=주어+동사, 단계=[붙일 말, 우리말, 오답2, 힌트, 앞에붙임] ; alt=함께 정답 처리하는 순서 */
+const S={u7:[
+{b:'polar bears have',k:'북극곰은 가지고 있다',s:[['clear fur','북극곰은 투명한 털을 가지고 있다',['clear water','black fur'],'투명한 = clear, 털 = fur'],['and black skin','북극곰은 투명한 털과 검은 피부를 가지고 있다',['or black skin','and black tails'],'그리고 = and, 피부 = skin']]},
+{b:'whales have',k:'고래는 가지고 있다',s:[['thick fat','고래는 두꺼운 지방을 가지고 있다',['thick fur','small ears'],'지방 = fat'],['under their skin','고래는 피부 아래에 두꺼운 지방을 가지고 있다',['under their tails','through their skin'],'아래 = under']]},
+{b:'dark skin helps',k:'어두운 피부는 돕는다',s:[['them','어두운 피부는 그들을 돕는다',['they','their'],'‘그들을’은 them!'],['take in','어두운 피부는 그들이 흡수하도록 돕는다',['took in','lose'],'help 뒤 동사는 원래 모양 그대로!'],['more heat','어두운 피부는 그들이 더 많은 열을 흡수하도록 돕는다',['most heat','more ice'],'더 많은 = more, 열 = heat']]},
+{b:'they also use',k:'그들은 또한 사용한다',s:[['their big tails','그들은 또한 큰 꼬리를 사용한다',['their big ears','their small tails'],'꼬리 = tail'],['to keep themselves warm','그들은 또한 자신들을 따뜻하게 유지하려고 큰 꼬리를 사용한다',['to keep themselves cold','keep themselves warm'],'‘~하려고’는 to!']]},
+{b:'they wrap',k:'그들은 감싼다',s:[['their tails','그들은 꼬리를 감싼다',['their ears','their skin'],'꼬리 = tail'],['around their bodies','그들은 꼬리를 몸 주위에 감싼다',['under their bodies','through their bodies'],'주위에 = around'],['like blankets','그들은 꼬리를 담요처럼 몸 주위에 감싼다',['like jackets','for blankets'],'~처럼 = like']],alt:['they wrap their tails like blankets around their bodies']},
+{b:'they may lose',k:'그들은 잃을 수도 있다',s:[['body heat','그들은 체온을 잃을 수도 있다',['body fat','clear fur'],'열 = heat'],['through their ears','그들은 귀를 통해 체온을 잃을 수도 있다',['through their tails','around their ears'],'~을 통해 = through'],['in the cold air','그들은 차가운 공기 속에서 귀를 통해 체온을 잃을 수도 있다',['in the hot air','in the icy water'],'공기 = air']],alt:['they may lose body heat in the cold air through their ears']},
+{b:'the elephant is',k:'코끼리는 ~이다',s:[['so heavy','코끼리는 너무 무겁다',['so light','heavy so'],'so는 형용사 앞에!'],["that it can't jump",'코끼리는 너무 무거워서 뛰어오를 수 없다',["than it can't jump",'that it can jump'],'so의 짝꿍은 that!']]},
+{b:'the winter sea is',k:'겨울 바다는 ~이다',s:[['so cold','겨울 바다는 너무 차갑다',['so warm','cold so'],'so는 형용사 앞에!'],['that you cannot swim there','겨울 바다는 너무 차가워서 너는 거기에서 수영할 수 없다',['that you can swim there','than you cannot swim there'],'so의 짝꿍 that, 그리고 cannot!']]},
+{b:'their ears are',k:'그들의 귀는 ~이다',s:[['so small','그들의 귀는 아주 작다',['so big','small so'],'작은 = small'],['that they can help the foxes','그들의 귀는 아주 작아서 여우들을 도울 수 있다',['than they can help the foxes','that they can help the whales'],'so의 짝꿍은 that!'],['lose less heat','그들의 귀는 아주 작아서 여우들이 열을 덜 잃게 도울 수 있다',['lose more heat','take in less heat'],'덜 = less, 잃다 = lose']]},
+{b:'the fat also gives',k:'지방은 또한 준다',s:[['whales','지방은 또한 고래에게 준다',['frogs','foxes'],'고래 = whale'],['energy','지방은 또한 고래에게 에너지를 준다',['water','sunlight'],'에너지 = energy'],['when they cannot find food','지방은 또한 고래가 먹이를 찾지 못할 때 에너지를 준다',['when they find food','when they cannot find water'],'찾지 못할 때 = when ~ cannot find']]},
+{b:'they stop',k:'그들은 멈춘다',s:[['breathing,','그들은 숨쉬기를 멈춘다',['breathe,','breathed,'],'stop 뒤에는 -ing!'],['and their heart stops beating','그들은 숨쉬기를 멈추고, 심장도 뛰기를 멈춘다',['and their heart starts beating','and their heart stops breathing'],'뛰다 = beat']]},
+{b:'they come back',k:'그들은 돌아온다',s:[['to life','그들은 다시 살아난다',['to sleep','to Alaska'],'come back to life = 다시 살아나다'],['when spring comes,','봄이 오면, 그들은 다시 살아난다',['when winter comes,','when spring came,'],'봄 = spring. 문장 맨 앞에 붙여요.',1]]}],
+u8:[
+{b:"Emily's family is",k:'Emily의 가족은 ~이다',s:[['on vacation','Emily의 가족은 휴가 중이다',['on the desk','in a brochure'],'휴가 중인 = on vacation'],['in Australia','Emily의 가족은 호주에서 휴가 중이다',['in Canada','to Australia'],'나라 앞에는 in!']],alt:["Emily's family is in Australia on vacation"]},
+{b:'they are talking',k:'그들은 이야기하고 있다',s:[['about their plans','그들은 계획에 대해 이야기하고 있다',['about their prices','with their plans'],'~에 대해 = about'],['for the day','그들은 그날의 계획에 대해 이야기하고 있다',['for one hour','per person'],'그날 = the day']]},
+{b:'I really want',k:'나는 정말 원한다',s:[['to see','나는 정말 보고 싶다',['see','saw'],'want 뒤에는 to!'],['koalas','나는 정말 코알라를 보고 싶다',['brochures','prices'],'동물 이름을 골라요.']]},
+{b:'there are',k:'~이 있다',s:[['three tour brochures','관광 안내 책자 세 개가 있다',['three koala tickets','two tour brochures'],'책자 = brochure, 셋 = three'],['here','여기에 관광 안내 책자 세 개가 있다',['there','today'],'여기 = here']]},
+{b:'we need',k:'우리는 필요하다',s:[['to find out','우리는 알아내야 한다',['find out','to give out'],'need 뒤에 to!'],['the price','우리는 가격을 알아내야 한다',['the plan','the name'],'가격 = price'],['for the same amount of time','우리는 같은 시간에 대한 가격을 알아내야 한다',['for the same number of people','for a different amount of time'],'같은 = same, 시간 = time']]},
+{b:'it will cost',k:'그것은 비용이 들 것이다',s:[['$75','그것은 75달러가 들 것이다',['$25','$55'],'숫자를 잘 봐요.'],['if we take a 3-hour tour,','우리가 3시간짜리 투어를 하면, 그것은 75달러가 들 것이다',['if we take a 1-hour tour,','if we took a 3-hour tour,'],'만약 ~하면 = if. 문장 맨 앞에 붙여요.',1]]},
+{b:'we have',k:'우리는 가지고 있다(있다)',s:[['one more thing','우리는 한 가지가 더 있다',['one more tour','two more things'],'것 = thing'],['to check','우리는 확인할 것이 한 가지 더 있다',['check','checked'],'‘확인할’은 to를 붙여요.']]},
+{b:'Star_Tour is',k:'Star Tour는 ~이다',s:[['$60','Star Tour는 60달러이다',['$110','$75'],'숫자를 잘 봐요.'],['for 3 hours','Star Tour는 3시간에 60달러이다',['for 3 people','for 1 hour'],'시간 = hour']]},
+{b:'it is',k:'그것은 ~이다',s:[['cheaper','그것은 더 싸다',['cheap','the cheapest'],'‘더 싼’이니까 -er!'],['than Star_Tour','그것은 Star Tour보다 더 싸다',['for Star_Tour','with Star_Tour'],'~보다 = than']]},
+{b:'you did',k:'너는 했다',s:[['a good job,','너는 잘했다',['a good price,','a good tour,'],'do a good job = 잘하다'],['Nick','너는 잘했다, Nick',['Emily','Dad'],'이름을 골라요.']],alt:['Nick, you did a good job,']}]};
+S.u8[9]={b:'we can divide',k:'우리는 나눌 수 있다',s:[['110','우리는 110을 나눌 수 있다',['60','25'],'숫자를 잘 봐요.'],['by 2','우리는 110을 2로 나눌 수 있다',['for 2','with 2'],'~로 나누다 = divide ~ by'],['to get the price','우리는 가격을 구하려고 110을 2로 나눌 수 있다',['get the price','to get the chart'],'‘~하려고’는 to!'],['for one person','우리는 한 사람당 가격을 구하려고 110을 2로 나눌 수 있다',['for two people','for one hour'],'사람 한 명 = one person']]};
+
+/* 읽기: t=제목, pg=교과서 쪽, l=[새로 쓴 쉬운 영어, 우리말], q=[질문, 영어, 정답, 오답, 설명] */
+const R={u7:[
+{t:'북극곰의 비밀',pg:'126~128',l:[["In winter, people wear warm clothes. What do animals do?","겨울에 사람들은 따뜻한 옷을 입는다. 동물들은 무엇을 할까?"],["Let's look at polar bears.","북극곰을 살펴보자."],["We think their fur is white, but it is really clear.","우리는 그 털이 흰색이라고 생각하지만, 사실은 투명하다."],["Sunlight goes through the clear fur to the skin.","햇빛은 투명한 털을 통해 피부까지 간다."],["The skin is black, so it takes in a lot of heat.","피부는 검은색이라서 많은 열을 흡수한다."],["Clear fur and black skin work together. Polar bears stay warm!","투명한 털과 검은 피부가 함께 일한다. 북극곰은 따뜻하게 지낸다!"]],
+q:[['북극곰의 털은 사실 투명하다.','','O',0,'햇빛 때문에 흰색으로 보일 뿐이에요.'],['북극곰의 피부는 무슨 색인가요?','','검은색',['흰색','분홍색'],'black skin = 검은 피부'],['빈칸에 알맞은 말은? (흡수하다)','Black skin can ___ a lot of heat.','take in',['lose','cover'],'take in = 흡수하다'],['투명한 털은 햇빛을 막아 준다.','','X',0,'햇빛이 피부에 닿게 해 줘요.']]},
+{t:'북극여우의 꼬리와 귀',pg:'126~128',l:[["Arctic foxes live in very cold places.","북극여우는 아주 추운 곳에 산다."],["They have big tails and small ears.","그들은 꼬리가 크고 귀가 작다."],["At night, the tail is their blanket!","밤에는 꼬리가 그들의 담요이다!"],["Heat can leave the body through the ears.","열은 귀를 통해 몸에서 빠져나갈 수 있다."],["Foxes in hot places have big ears.","더운 곳의 여우들은 귀가 크다."],["But an arctic fox's ears are so small that it stays warm.","하지만 북극여우의 귀는 아주 작아서 따뜻하게 지낸다."]],
+q:[['북극여우는 잘 때 꼬리를 무엇처럼 쓰나요?','','담요',['장갑','베개'],'꼬리로 몸을 감싸요.'],['북극여우의 귀는 크다.','','X',0,'귀가 작아요. 그래서 열을 덜 잃어요.'],['빈칸에 알맞은 말은? (잃다)','They may ___ heat through their ears.','lose',['take in','freeze'],'lose = 잃다'],['작은 귀는 열을 덜 잃게 도와준다.','','O',0,'귀가 작아서 열이 적게 빠져나가요.']]},
+{t:'고래의 두꺼운 지방',pg:'129~131',l:[["Whales do not have thick fur.","고래는 두꺼운 털이 없다."],["But they swim in icy water all winter.","하지만 겨울 내내 얼음처럼 찬 물에서 헤엄친다."],["The water is so cold that people can't swim in it.","물이 너무 차가워서 사람들은 그 안에서 수영할 수 없다."],["What is the secret? It is the fat under the skin!","비밀은 무엇일까? 바로 피부 아래의 지방이다!"],["It is very thick, sometimes over 40 cm.","그것은 아주 두꺼워서, 때로는 40cm가 넘는다."],["When there is no food, the fat becomes energy, too.","먹이가 없을 때는 지방이 에너지가 되기도 한다."]],
+q:[['고래를 따뜻하게 해 주는 것은?','','두꺼운 지방',['긴 털','큰 꼬리'],'피부 아래에 두꺼운 지방이 있어요.'],['고래의 지방은 40cm보다 두꺼울 수 있다.','','O',0,'40cm가 넘기도 해요.'],['빈칸에 알맞은 말은? (얼음처럼 찬)','Whales live in ___ water.','icy',['clear','thick'],'icy = 얼음처럼 찬'],['지방은 고래에게 에너지를 주지 못한다.','','X',0,'먹이를 못 찾을 때 에너지를 줘요.']]},
+{t:'얼어붙는 송장개구리',pg:'129~131',l:[["Wood frogs live in Alaska.","송장개구리는 알래스카에 산다."],["Winter there is very, very cold.","그곳의 겨울은 아주아주 춥다."],["So what do the frogs do? They freeze!","그래서 개구리들은 무엇을 할까? 얼어 버린다!"],["More than half of the body can become ice.","몸의 절반 넘게 얼음이 될 수 있다."],["The frogs don't breathe, and their hearts don't beat.","개구리들은 숨을 쉬지 않고, 심장도 뛰지 않는다."],["In spring, they wake up and move again. Amazing!","봄에 그들은 깨어나 다시 움직인다. 놀랍다!"]],
+q:[['송장개구리가 사는 곳은?','','알래스카',['호주','사하라'],'Alaska = 알래스카'],['송장개구리는 몸 전체가 100% 언다.','','X',0,'몸의 60퍼센트까지 얼어요.'],['빈칸에 알맞은 말은? (얼다)','In winter, these frogs ___.','freeze',['breathe','reach'],'freeze = 얼다'],['얼어 있는 동안 심장이 멈춘다.','','O',0,'숨도 멈추고 심장도 멈춰요.'],['봄이 오면 송장개구리는 어떻게 되나요?','','다시 살아난다',['바다로 간다','꼬리가 자란다'],'come back to life = 다시 살아나다']]}],
+u8:[
+{t:'코알라 투어 고르기',pg:'145',l:[["Emily and her family are in Australia for one week.","Emily와 가족은 일주일 동안 호주에 있다."],["It is their vacation.","휴가 기간이다."],["Today, Nick wants to meet koalas.","오늘 Nick은 코알라를 만나고 싶어 한다."],["Dad finds three brochures about koala tours.","아빠가 코알라 투어 안내 책자 세 개를 찾는다."],["Their names are Smile Tour, Star Tour, and Top Tour.","이름은 Smile Tour, Star Tour, Top Tour이다."],["Which one is good for the family?","어느 것이 가족에게 좋을까?"]],
+q:[['Emily의 가족이 휴가를 보내는 나라는?','','호주',['캐나다','미국'],'Australia = 호주'],['Nick은 코알라를 보고 싶어 한다.','','O',0,'Nick은 코알라가 귀엽다고 했어요.'],['관광 안내 책자는 몇 개 있나요?','','세 개',['두 개','다섯 개'],'Smile, Star, Top Tour예요.'],['가족은 하루 동안만 여행한다.','','X',0,'일주일 동안(for a week) 여행해요.'],['빈칸에 알맞은 말은? (안내 책자)','Dad has three tour ___.','brochures',['receipts','sweaters'],'brochure = 안내 책자']]},
+{t:'시간을 똑같이 맞춰요',pg:'146',l:[["Nick looks at the prices first.","Nick은 먼저 가격을 본다."],["Smile Tour is only $25. It looks cheap!","Smile Tour는 25달러밖에 안 한다. 싸 보인다!"],["But Smile Tour is one hour long.","하지만 Smile Tour는 한 시간짜리이다."],["The other two tours are three hours long.","나머지 두 투어는 세 시간짜리이다."],["Three hours of Smile Tour is $75.","Smile Tour 세 시간은 75달러이다."],["Star Tour is $60, and Top Tour is $110.","Star Tour는 60달러, Top Tour는 110달러이다."],["Now Star Tour looks the cheapest. But Mom says, “Wait!”","이제 Star Tour가 가장 싸 보인다. 그런데 엄마가 “잠깐!”이라고 말한다."]],
+q:[['Smile Tour를 3시간 하면 얼마인가요?','','75달러',['25달러','60달러'],'25 × 3 = 75'],['Star Tour와 Top Tour는 1시간짜리이다.','','X',0,'둘 다 3시간짜리예요.'],['빈칸에 알맞은 말은? (비교하다)','Let me ___ the prices.','compare',['divide','switch'],'compare = 비교하다'],['3시간으로 맞추면 책자 가격은 Star Tour가 가장 싸다.','','O',0,'75, 60, 110달러 중 60달러가 가장 싸요.']]},
+{t:'사람 수도 똑같이 맞춰요',m:1,pg:'147',l:[["Mom reads the Top Tour brochure again.","엄마는 Top Tour 책자를 다시 읽는다."],["The price is $110 per pair.","가격은 두 사람당 110달러이다."],["A pair is two people, so $110 is for two.","pair는 두 사람이니까, 110달러는 두 명의 가격이다."],["Emily has an idea. 110 ÷ 2 = 55!","Emily에게 생각이 떠오른다. 110 ÷ 2 = 55!"],["Top Tour is $55 for one person.","Top Tour는 한 사람에 55달러이다."],["It is cheaper than Star Tour.","그것은 Star Tour보다 더 싸다."],["Nick makes a chart, and the family chooses Top Tour.","Nick은 표를 만들고, 가족은 Top Tour를 고른다."]],
+q:[['pair는 몇 명을 뜻하나요?','','두 명',['세 명','한 명'],'pair = 한 쌍, 둘'],['가장 싼 투어는 Star Tour이다.','','X',0,'한 사람당 55달러인 Top Tour가 가장 싸요.'],['Top Tour의 한 사람 가격은?','','55달러',['110달러','75달러'],'110 ÷ 2 = 55'],['가족은 Top Tour를 고른다.','','O',0,'가장 싸서 Top Tour로 정했어요.'],['빈칸에 알맞은 말은? (나누다)','___ 110 by 2.','Divide',['Compare','Cover'],'divide = 나누다']]}]};
+
+/* ---------- 도구 ---------- */
+const $=s=>document.querySelector(s),app=$('#app'),us=t=>t.replace(/_/g,' ');
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=(t,e='.')=>{t=us(t);return t[0].toUpperCase()+t.slice(1)+e};
+/* 정답 자리: 카드 한 벌처럼 ①②③④를 한 번씩 다 쓴 뒤 다시 섞는다 */
+const deck={};const deal=n=>{if(!deck[n]?.length){let d;do d=shuf([...Array(n).keys()]);while(n>2&&d.at(-1)===deck['l'+n]);deck[n]=d}return deck['l'+n]=deck[n].pop()};
+const place=(ans,wr)=>{const o=shuf(wr),a=deal(wr.length+1);o.splice(a,0,ans);return{o,a}};
+const comp=(it,n)=>{const c=[it.b];it.s.slice(0,n).forEach(x=>x[4]?c.unshift(x[0]):c.push(x[0]));return c};
+
+/* 문제 은행 */
+const B={};
+for(const u of['u7','u8']){
+ W[u].forEach((w,i)=>{B[`${u}-w${i}`]={u,k:'words',q:'이 단어의 뜻은?',en:w[0],ans:w[1],pool:1,hint:w[3]||w[2],why:`${w[0]} = ${w[1]}`,say:w[0]};
+  B[`${u}-e${i}`]={u,k:'words',q:`‘${w[1]}’은(는) 영어로?`,ans:w[0],pool:0,hint:`첫 글자는 ${w[0][0]}!`,why:`${w[0]} = ${w[1]}`,say:w[0],oe:1}});
+ G[u].forEach((g,i)=>{const h=/[가-힣]/.test(g[0]);B[`${u}-g${i}`]={u,k:'grammar',q:h?g[0]:g[1],en:h?'':g[0],ko:h?g[1]:'',ans:g[2],wr:g[3],hint:g[4],why:g[5],oe:1}});
+ R[u].forEach((p,j)=>p.q.forEach((q,i)=>{B[`${u}-r${j}${i}`]={u,k:'read',p:j,q:q[0],en:q[1],ans:q[2],wr:q[3],hint:`교과서 ${p.pg}쪽에서 찾아봐요.`,why:q[4],ox:!q[3]}}));
+ S[u].forEach((it,i)=>it.s.forEach((s,j)=>{const b=us(comp(it,j).join(' '));B[`${u}-s${i}${'abc'[j]}`]={u,k:'build',q:s[1]+(it.e||'.'),en:s[4]?'___ '+b+(it.e||'.'):cap(b,' ___')+(j<it.s.length-1&&!it.s[j+1][4]?'':it.e||'.'),ans:us(s[0]),wr:s[2].map(us),hint:s[3],why:cap(comp(it,j+1).join(' '),it.e),oe:1}}));
+}
+const ids=(u,k,f=()=>1)=>Object.keys(B).filter(i=>(u==='all'||B[i].u===u)&&B[i].k===k&&f(i,B[i]));
+
+/* 저장: 맞힌 문제, 틀린 문제, 완성한 문장, 퀴즈 기록 */
+const KEY='m2-exam-review';let D={ok:{},bad:{},done:{},test:{}};
+try{D={...D,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
+
+let X={view:'home',u:'u7',hk:0,he:0,quiz:null,sp:null,bd:{u7:null,sr:null},part:0,ko:{},slow:1,scope:'all'};
+
+/* 소리 */
+const say=t=>{const s=self.speechSynthesis;if(!s||!self.SpeechSynthesisUtterance){$('#say').textContent='이 기기에서는 영어 소리를 들을 수 없어요.';return}
+ s.cancel();const o=new SpeechSynthesisUtterance(us(t).replace(/___/g,' blank '));o.lang='en-US';o.rate=X.slow?.7:.95;const v=s.getVoices().find(v=>/^en[-_]US/.test(v.lang));if(v)o.voice=v;s.speak(o)};
+const spk='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+
+/* ---------- 한 문제씩 풀기 ---------- */
+const mk=(list,name,test)=>({name,test:test||0,i:0,right:0,miss:[],t:[],items:list.map(id=>{const b=B[id];if(b.ox)return{id,o:['O','X'],a:b.ans==='O'?0:1};
+ let wr=b.wr;if(!wr){const c=b.pool;wr=shuf(W[b.u].map(w=>w[c]).filter(x=>x!==b.ans)).slice(0,3)}return{id,...place(b.ans,wr)}})});
+const quizV=()=>{const q=X.quiz;if(q.i>=q.items.length)return endV();
+ const it=q.items[q.i],b=B[it.id],hit=q.t.includes(it.a),over=hit||(q.test&&q.t.length);
+ return`<div class="q"><div class="top"><span>${q.name}</span><b>${q.i+1} / ${q.items.length}</b></div>
+ <p class="stem">${b.q}</p>${b.en?`<p class="stem"><span class="en">${b.en.replace('___','<u>　　　</u>')}</span></p>`:''}${b.ko?`<p>${b.ko}</p>`:''}
+ <div class="opts ${b.ox?'ox':''}">${it.o.map((o,i)=>`<button data-a="ans" data-v="${i}" class="${over&&i===it.a?'good':q.t.includes(i)?'bad':''}" ${over||q.t.includes(i)?'disabled':''}>${b.ox?o:`<span class="num">${i+1}</span><span class="${b.oe?'en':''}">${o}</span>`}</button>`).join('')}</div>
+ <div role="status">${over?`<div class="fb ${hit?'y':'n'}"><b>${hit?(q.t.length>1?'다시 생각해서 맞혔어요!':'맞았어요!'):'정답은 '+b.ans}</b>${b.why}</div>`:q.t.length?`<div class="fb n"><b>괜찮아요. 한 번 더!</b>힌트: ${b.hint}</div>`:''}</div>
+ <div class="row">${over?`<button class="go" data-a="next">${q.i+1<q.items.length?'다음 문제':'결과 보기'}</button>`:''}<button data-a="quit">그만하기</button></div></div>`};
+const endV=()=>{const q=X.quiz,n=q.items.length;
+ return`<div class="q"><h3 style="margin-top:4px">${q.name} 끝!</h3><p class="sc">${q.right} / ${n}</p><p>한 번에 맞힌 문제 수예요. ${q.miss.length?'틀린 문제는 다시 풀면 내 것이 돼요.':'전부 한 번에 맞혔어요. 정말 잘했어요!'}</p>
+ ${q.prev!=null?`<p><b>지난번 ${q.prev}개 → 이번 ${q.right}개</b></p>`:''}
+ ${q.miss.length?`<ul class="miss">${q.miss.map(id=>`<li><b>${B[id].q}</b><br><span class="en">${B[id].en?B[id].en.replace('___',`<mark>${B[id].ans}</mark>`):`<mark>${B[id].ans}</mark>`}</span></li>`).join('')}</ul>`:''}
+ <div class="row">${q.miss.length?'<button class="go" data-a="again">틀린 문제만 다시</button>':''}<button data-a="quit">돌아가기</button></div></div>`};
+const answer=v=>{const q=X.quiz,it=q.items[q.i];if(q.t.includes(it.a)||q.t.includes(v)||(q.test&&q.t.length))return;const first=!q.t.length;q.t.push(v);
+ if(first){if(v===it.a){q.right++;D.ok[it.id]=1;delete D.bad[it.id]}else{q.miss.push(it.id);D.bad[it.id]=1}save()}
+ if(v===it.a&&B[it.id].say)say(B[it.id].say)};
+
+/* ---------- 순서대로 누르기 (덩어리, 낱말, 글자) ---------- */
+const arr=(parts,targets,sep)=>{let c;do c=shuf(parts);while(parts.length>1&&c.join('|')===parts.join('|'));return{c,p:[],t:targets.map(us),sep,keep:0,msg:'',ok:0}};
+const join=(a,n)=>a.p.slice(0,n??a.p.length).map(i=>us(a.c[i])).join(a.sep);
+const pre=a=>{for(let n=a.p.length;n;n--){const j=join(a,n);if(a.t.some(t=>t===j||t.startsWith(j+a.sep)))return n}return 0};
+const tap=(a,i)=>{if(a.ok||a.p.includes(i))return;a.p.push(i);a.msg='';if(a.p.length<a.c.length)return;
+ if(a.t.includes(join(a))){a.ok=1;a.keep=a.p.length}else{a.keep=pre(a);a.p=a.p.slice(0,a.keep);a.tr=(a.tr||0)+1;a.msg=a.keep?'초록색까지 맞았어요. 그다음부터 다시 골라요.':'처음에 올 말부터 다시 골라요. 막히면 힌트를 눌러요.'}};
+const hint=a=>{if(a.ok)return;const n=pre(a);a.p=a.p.slice(0,n);const h=join(a);for(const t of a.t)for(let i=0;i<a.c.length;i++){if(a.p.includes(i))continue;const j=(n?h+a.sep:'')+us(a.c[i]);if(t===j||t.startsWith(j+a.sep)){a.used=1;tap(a,i);a.keep=Math.max(a.keep,a.p.length);return}}};
+const arrV=(a,cls='')=>`<div class="slot ${cls}" aria-label="내 답">${a.p.length?a.p.map((i,n)=>`<button data-a="un" data-v="${n}" class="${n<a.keep?'k':''}" ${n<a.keep?'disabled':''}>${us(a.c[i])}</button>`).join(''):'<span class="sub">아래에서 순서대로 눌러요</span>'}</div>
+ ${a.ok?'':`<div class="chips ${cls}">${a.c.map((c,i)=>`<button data-a="tap" data-v="${i}" class="${a.p.includes(i)?'u':''}" ${a.p.includes(i)?'disabled':''}>${us(c)}</button>`).join('')}</div>`}
+ <div role="status">${a.msg?`<div class="fb n"><b>거의 다 왔어요!</b>${a.msg}</div>`:''}</div>`;
+
+/* ---------- 화면 ---------- */
+const seg=()=>`<div class="seg">${Object.keys(UN).map(u=>`<button data-a="unit" data-v="${u}" aria-pressed="${X.u===u}">${UN[u]}</button>`).join('')}</div>`;
+const pg=(u,k)=>{if(k==='build')return[S[u].filter((_,i)=>D.done[`${u}${i}`]).length,S[u].length];const a=ids(u,k);return[a.filter(i=>D.ok[i]).length,a.length]};
+const V={
+home(){const nb=Object.keys(D.bad).filter(i=>B[i]).length,row=(h,t,d,k)=>{const[a,n]=pg(X.u,k);return`<li><a href="#${h}"><b>${t}</b><span class="n">${a} / ${n}</span><span class="sub">${d}</span><span class="bar"><i style="width:${a/n*100}%"></i></span></a></li>`};
+ return`<h2>${UN[X.u]} 공부 순서</h2><p>하나만 해도 좋아요. 막대가 조금씩 차면 실력이 느는 거예요.</p><ol class="plan">
+ ${row('words','단어','읽고, 뜻 고르고, 철자 맞추기','words')}${X.u==='u8'?'':row('grammar','문법','짧은 설명 보고 문제 풀기','grammar')}${row('build','문장 만들기','주어 + 동사에 말을 하나씩 붙이기','build')}${row('read','읽기','쉬운 글과 해석 보고 내용 확인하기','read')}</ol>
+ <div class="row"><a class="go" href="#check">시험 전 종합 퀴즈</a>${nb?`<button data-a="bad">틀렸던 문제 ${nb}개 다시 풀기</button>`:''}</div><p class="sub">기록은 지금 쓰는 기기에만 남아요.</p>`},
+words(){if(X.sp)return spV();return`<h2>단어</h2>${seg()}<p><b>1.</b> 단어를 누르면 소리가 나요. 소리 내어 따라 읽어요.<br><b>2.</b> 뜻을 가리고 떠올려 본 다음, 아래 문제를 풀어요.</p>
+ <div class="row"><button class="go" data-a="qw" data-v="w">뜻 고르기</button><button class="go" data-a="qw" data-v="e">영어 고르기</button><button class="go" data-a="spell">철자 맞추기</button></div>
+ <div class="tools"><button data-a="tg" data-v="hk" aria-pressed="${!!X.hk}">뜻 가리기</button><button data-a="tg" data-v="he" aria-pressed="${!!X.he}">영어 가리기</button><button data-a="tg" data-v="slow" aria-pressed="${!!X.slow}">천천히 듣기</button></div>
+ <div class="wl">${W[X.u].map((w,i)=>`<button class="w" data-a="word" data-v="${i}"><span class="en ${X.he?'hid':''}">${w[0]}</span><span class="${X.hk?'hid':''}">${w[1]}</span>${X.he||X.hk?'':`<small>${w[3]?w[3]+'<br>':''}<span class="en" style="font-weight:400;font-size:16px;color:inherit">${w[2]}</span></small>`}</button>`).join('')}</div>`},
+grammar(){return`<h2>문법</h2>${seg()}${X.u==='u8'?`<p class="goal">8단원은 문법 문제가 없어요.</p><p>단어, 문장, 읽기를 공부하면 돼요.</p><div class="row"><a class="go" href="#build">문장 만들기</a><button data-a="unit" data-v="u7">7단원 문법 보기</button></div>`:`
+ <div class="gc"><h3>so ~ that: 너무 ~해서 …하다</h3><div class="st"><div><b>까닭</b><span class="en">The sea is <mark>so</mark> cold</span><br>바다가 너무 차가워서</div><i aria-hidden="true">→</i><div><b>결과</b><span class="en"><mark>that</mark> you cannot swim.</span><br>너는 수영할 수 없다</div></div>
+ <p class="f">so + 형용사 + that + 문장</p><p class="en">The rabbit is <mark>so</mark> fast <mark>that</mark> it can hide quickly.</p><p class="sub">토끼는 아주 빨라서 재빨리 숨을 수 있다.</p><p>that 뒤에 can't나 cannot이 있으면 ‘너무 ~해서 …할 수 없다’예요.</p></div>
+ <div class="gc"><h3>-ing는 ‘하고 있는’, -ed는 ‘된’</h3><table><thead><tr><th>모양</th><th>뜻</th><th>보기</th></tr></thead><tbody><tr><td><mark>-ing</mark></td><td>~하고 있는</td><td><span class="en">a sleep<mark>ing</mark> baby</span><br>자고 있는 아기</td></tr><tr><td><mark>-ed</mark></td><td>~된</td><td><span class="en">boil<mark>ed</mark> eggs</span><br>삶은 달걀</td></tr><tr><td>통째로 외우기</td><td>~된</td><td><span class="en"><mark>broken</mark> window</span> 깨진 창문<br><span class="en"><mark>fallen</mark> leaves</span> 떨어진 잎</td></tr></tbody></table></div>
+ <div class="gc"><h3>감정은 ‘주는 쪽’과 ‘느끼는 쪽’</h3><p class="f">감정을 주면 -ing, 느끼면 -ed</p><p class="en">The movie is bor<mark>ing</mark>. I am bor<mark>ed</mark>.</p><p class="sub">영화가 지루하다(지루함을 준다). 나는 지루하다(지루함을 느낀다).</p></div>
+ <div class="gc"><h3>외모 말하기</h3><p class="en"><mark>What does</mark> he <mark>look like</mark>?</p><p class="sub">그는 어떻게 생겼니?</p><p class="en">He <mark>is</mark> tall. He <mark>has</mark> short hair. He <mark>is wearing</mark> a cap.</p><p class="sub">키는 is, 머리와 수염은 has, 옷과 모자는 is wearing</p></div>
+ <div class="row"><button class="go" data-a="qg">문법 문제 풀기 (${G.u7.length}문제)</button></div>`}`},
+build(){const u=X.u,L=S[u];let b=X.bd[u];if(!b)b=X.bd[u]=nb(u,Math.max(0,L.findIndex((_,i)=>!D.done[`${u}${i}`])));
+ const it=L[b.i],e=it.e||'.',n=it.s.length,full=it.s[n-1][1]+e,last=b.i===L.length-1;
+ const rung=k=>{const e=k<n?' …':it.e||'.',c=comp(it,k),x=k&&it.s[k-1],s=cap(c.join(' '),e);if(!k)return`<li><span class="en">${s}</span><span class="sub">${it.k}</span></li>`;const t=us(x[0]),j=x[4]?0:s.length-e.length-t.length;return`<li><span class="en">${s.slice(0,j)}<mark>${s.slice(j,j+t.length)}</mark>${s.slice(j+t.length)}</span><span class="sub">${x[1]+e}</span></li>`};
+ const lad=m=>`<ol class="lad">${[...Array(m+1).keys()].map(rung).join('')}</ol>`;let h='';
+ if(b.ph==='step'){const s=it.s[b.k],o=b.o[b.k],hit=b.t.includes(o.a);
+  h=`<h3>1단계: 한 칸씩 붙이기</h3>${lad(b.k+(hit?1:0))}<div class="q">${hit?`<div class="fb y" role="status"><b>붙였어요!</b>문장이 길어졌어요. 소리 내어 읽어 봐요.</div><div class="row"><button class="go" data-a="bnext">${b.k+1<n?'다음 말 붙이기':'이제 전체 순서 맞추기'}</button><button data-a="say" data-v="${cap(comp(it,b.k+1).join(' '),e)}">듣기</button></div>`
+  :`<p class="sub">이 뜻이 되려면 ${s[4]?'<b>문장 맨 앞에</b>':'뒤에'} 무엇을 붙일까요?</p><p class="goal">${s[1]+e}</p><div class="opts">${o.o.map((x,i)=>`<button data-a="badd" data-v="${i}" class="${b.t.includes(i)?'bad':''}" ${b.t.includes(i)?'disabled':''}><span class="num">${i+1}</span><span class="en">${us(x)}</span></button>`).join('')}</div><div role="status">${b.t.length?`<div class="fb n"><b>괜찮아요. 한 번 더!</b>힌트: ${s[3]}</div>`:''}</div>`}</div>`}
+ else{const w=b.ph==='word';h=`<h3>${w?'도전: 낱말 하나씩 배열하기':'2단계: 전체 순서 맞추기'}</h3><div class="q"><p class="sub">우리말을 보고 영어 순서대로 눌러요. <b>주어 + 동사</b>가 먼저예요${it.s.some(s=>s[4])?'. 쉼표(,)가 붙은 말은 그 앞에 와요':''}.</p><p class="goal">${full}</p>${arrV(b.a)}
+  ${b.a.ok?`<div class="fb y" role="status"><b>문장 완성!</b><span class="en">${cap(join(b.a),e)}</span></div><div class="row">${last?'':'<button class="go" data-a="bgo" data-v="'+(b.i+1)+'">다음 문장</button>'}${w?'':'<button data-a="bword">도전: 낱말로 배열하기</button>'}<button data-a="say" data-v="${cap(comp(it,n).join(' '),e)}">듣기</button></div>`:`<div class="row"><button data-a="hint">힌트: 다음 말 놓기</button><button data-a="bgo" data-v="${b.i}">1단계로 돌아가기</button></div>`}</div>`}
+ return`<h2>문장 만들기</h2>${seg()}<p>짧은 문장에서 시작해 말을 하나씩 붙여요. 끝나면 혼자 순서를 맞춰 봐요.</p><div class="jump" aria-label="문장 고르기">${L.map((_,i)=>`<button data-a="bgo" data-v="${i}" class="${D.done[`${u}${i}`]?'d':''}" ${i===b.i?'aria-current="true"':''} aria-label="${i+1}번 문장${D.done[`${u}${i}`]?' 완성':''}">${i+1}</button>`).join('')}</div>${h}`},
+read(){const P=R[X.u];if(X.part>=P.length)X.part=0;const p=P[X.part];
+ return`<h2>읽기</h2>${seg()}<div class="jump">${P.map((x,i)=>`<button data-a="part" data-v="${i}" ${i===X.part?'aria-current="true"':''} aria-label="${i+1}번 글: ${x.t}">${i+1}</button>`).join('')}</div>
+ <h3>${X.part+1}. ${p.t}</h3><p>교과서 이야기를 쉬운 영어로 다시 쓴 글이에요. 뜻을 먼저 떠올리고 ‘뜻 보기’로 확인해요.</p>
+ <div class="tools"><button data-a="koall">${p.l.every((_,i)=>X.ko[X.u+X.part+i])?'해석 모두 가리기':'해석 모두 보기'}</button><button data-a="tg" data-v="slow" aria-pressed="${!!X.slow}">천천히 듣기</button></div>
+ ${p.m?mt:''}<div class="txt">${p.l.map((l,i)=>{const k=X.u+X.part+i;return`<div class="ln"><button class="sp" data-a="say" data-v="${l[0]}" aria-label="문장 듣기">${spk}</button><div><p class="en">${l[0]}</p><div class="ko">${X.ko[k]?l[1]:`<button data-a="ko" data-v="${k}">뜻 보기</button>`}</div></div></div>`}).join('')}</div><p><b>교과서 ${p.pg}쪽</b>도 펴서 소리 내어 읽어 봐요. 시험에는 교과서 문장이 나와요.</p><div class="row"><button class="go" data-a="qr">이 글 문제 풀기 (${p.q.length}문제)</button>${X.part<P.length-1?`<button data-a="part" data-v="${X.part+1}">다음 글 읽기</button>`:''}</div>`},
+check(){const r=D.test[X.scope];return`<h2>종합 퀴즈</h2><p>단어, 문장, 읽기와 7단원 문법이 섞여 나와요. 모두 20문제이고, 할 때마다 문제가 바뀌어요. 한 문제에 한 번만 답할 수 있어요.</p>
+ <h3>범위 고르기</h3><div class="tools">${[['all','전체'],['u7','7단원'],['u8','8단원']].map(s=>`<button data-a="scope" data-v="${s[0]}" aria-pressed="${X.scope===s[0]}">${s[1]}</button>`).join('')}</div>
+ <div class="row"><button class="go" data-a="test">퀴즈 시작</button></div>${r?`<p>처음 점수 <b>${r.first}개</b> · 최근 점수 <b>${r.last}개</b> · 최고 점수 <b>${r.best}개</b></p>`:'<p class="sub">첫 점수는 낮아도 괜찮아요. 다음 점수와 비교하려고 보는 거예요.</p>'}`}};
+const mt=`<table style="margin:16px 0"><thead><tr><th>투어</th><th>책자 가격</th><th>3시간 · 한 명</th></tr></thead><tbody><tr><td><b>Smile Tour</b></td><td>$25<br>1시간 · 1명</td><td>25 × 3 = <b>$75</b></td></tr><tr><td><b>Star Tour</b></td><td>$60<br>3시간 · 1명</td><td><b>$60</b></td></tr><tr><td><b>Top Tour</b></td><td>$110<br>3시간 · 2명</td><td>110 ÷ 2 = <mark>$55</mark></td></tr></tbody></table>`;
+const nb=(u,i)=>({i,ph:'step',k:0,t:[],o:S[u][i].s.map(s=>place(s[0],s[2])),a:null});
+const toArr=(b,w)=>{const it=S[X.u][b.i],c=comp(it,it.s.length),t=c.join(' ');b.ph=w?'word':'full';b.a=arr(w?t.split(' '):c,[t,...(it.alt||[])],' ')};
+
+/* 철자 */
+const spNew=(list,i=0,miss=[])=>{const w=W[X.u][list[i]]?.[0],l=w&&[...w.replace(/ /g,'')];return{list,i,miss,a:w?arr(l,[l.join('')],''):null}};
+const spV=()=>{const s=X.sp;if(s.i>=s.list.length)return`<h2>철자 맞추기</h2><div class="q"><p class="sc">${s.list.length-s.miss.length} / ${s.list.length}</p><p>도움 없이 맞힌 단어 수예요.</p>${s.miss.length?`<p>한 번 더 볼 단어: <b class="en">${s.miss.map(i=>W[X.u][i][0]).join(', ')}</b></p>`:''}<div class="row">${s.miss.length?'<button class="go" data-a="spag">이 단어만 다시</button>':''}<button data-a="spq">돌아가기</button></div></div>`;
+ const w=W[X.u][s.list[s.i]],a=s.a;return`<h2>철자 맞추기</h2><div class="q"><div class="top"><span>글자를 순서대로 눌러요</span><b>${s.i+1} / ${s.list.length}</b></div><p class="goal">${w[1]}</p>${w[0].includes(' ')?`<p class="sub">${w[0].split(' ').length}개 낱말로 된 표현이에요. (${w[0].split(' ').map(x=>x.length+(x.includes("'")?-1:0)+'글자').join(' + ')})</p>`:''}${arrV(a,'let')}
+ ${a.ok?`<div class="fb y" role="status"><b>맞았어요!</b><span class="en">${w[0]}</span> = ${w[1]}</div>`:''}<div class="row">${a.ok?'<button class="go" data-a="spn">다음 단어</button>':'<button data-a="hint">힌트: 한 글자 놓기</button><button data-a="saysp">소리 듣기</button>'}<button data-a="spq">그만하기</button></div></div>`};
+
+const draw=(top)=>{document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+X.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#hero').hidden=X.view!=='home'||!!X.quiz;document.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===X.u));
+ app.innerHTML=X.quiz?`<h2 style="font-size:26px">${{home:'다시 풀기',words:'단어',grammar:'문법',read:'읽기',check:'종합 퀴즈'}[X.view]||'복습'}</h2>`+quizV():V[X.view]();
+ if(top)scrollTo(0,0)};
+const start=(list,name,test)=>{X.quiz=mk(list,name,test);draw(1)};
+const act={
+ unit(v){X.u=v;X.part=0;X.sp=null},tg(v){X[v]=X[v]?0:1},say(v){say(v);return 1},
+ word(v,el){say(W[X.u][v][0]);el.querySelectorAll('.hid').forEach(e=>e.classList.remove('hid'));return 1},
+ qw(v){start(shuf(ids(X.u,'words',i=>i.includes('-'+v))),v==='w'?'뜻 고르기':'영어 고르기');return 1},
+ qg(){start(ids(X.u,'grammar'),'문법 문제');return 1},qr(){start(ids(X.u,'read',(i,b)=>b.p===X.part),R[X.u][X.part].t);return 1},
+ bad(){start(shuf(Object.keys(D.bad).filter(i=>B[i])).slice(0,20),'틀렸던 문제');return 1},
+ ans(v){answer(+v)},next(){const q=X.quiz;q.i++;q.t=[];if(q.i===q.items.length&&q.test===1){const r=D.test[X.scope];q.prev=r?.last;D.test[X.scope]={first:r?r.first:q.right,last:q.right,best:Math.max(r?.best||0,q.right)};save()}},
+ quit(){X.quiz=null;draw(1);return 1},again(){start(X.quiz.miss,'틀린 문제 다시');return 1},
+ scope(v){X.scope=v},test(){const s=X.scope,t=(k,n)=>{if(s!=='all')return shuf(ids(s,k)).slice(0,n);const h=n/2;return[...shuf(ids('u7',k)).slice(0,Math.ceil(h)),...shuf(ids('u8',k)).slice(0,Math.floor(h))]};
+  const g=s==='u7'?t('grammar',5):s==='all'?shuf(ids('u7','grammar')).slice(0,4):[],nw=s==='u8'?8:6,w=t('words',24),seen={},ww=w.filter(i=>{const n=i.replace(/-[we]/,'-');return seen[n]?0:seen[n]=1}).slice(0,nw),b=t('build',s==='u8'?6:4);start([...shuf(ww),...g,...b,...t('read',20-ww.length-g.length-b.length)],'종합 퀴즈',1);return 1},
+ spell(){X.sp=spNew(shuf(W[X.u].map((_,i)=>i)).slice(0,10));draw(1);return 1},spn(){const s=X.sp,m=s.a.used||s.a.tr?[...s.miss,s.list[s.i]]:s.miss;X.sp=spNew(s.list,s.i+1,m)},spag(){X.sp=spNew(X.sp.miss)},spq(){X.sp=null;draw(1);return 1},saysp(){say(W[X.u][X.sp.list[X.sp.i]][0]);return 1},
+ cur(){return X.view==='words'?X.sp.a:X.bd[X.u].a},
+ tap(v){const a=act.cur();tap(a,+v);fin(a)},un(v){const a=act.cur();if(!a.ok&&v>=a.keep)a.p.splice(v,1)},hint(){const a=act.cur();hint(a);fin(a)},
+ badd(v){const b=X.bd[X.u];b.t.push(+v)},bnext(){const b=X.bd[X.u];if(b.k+1<b.o.length){b.k++;b.t=[]}else toArr(b)},bword(){toArr(X.bd[X.u],1)},bgo(v){X.bd[X.u]=nb(X.u,+v)},
+ part(v){X.part=+v;draw(1);return 1},ko(v){X.ko[v]=1},koall(){const l=R[X.u][X.part].l,on=l.every((_,i)=>X.ko[X.u+X.part+i]);l.forEach((_,i)=>X.ko[X.u+X.part+i]=on?0:1)}};
+const fin=a=>{if(!a.ok)return;if(X.view==='words')say(W[X.u][X.sp.list[X.sp.i]][0]);else{const b=X.bd[X.u];D.done[X.u+b.i]=1;save();say(cap(join(a),S[X.u][b.i].e))}};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const k=el.dataset.a,v=el.dataset.v;if(act[k](v,el))return;draw();
+ const f=app.querySelector(`[data-a="${k}"][data-v="${v}"]:not(:disabled)`)||app.querySelector('.go,.opts button:not(:disabled),.chips button:not(:disabled)');f?.focus({preventScroll:true})});
+const route=()=>{const h=location.hash.slice(1);const v=V[h]?h:'home';if(v!==X.view){X.view=v;X.quiz=null;X.sp=null}draw(1)};
+addEventListener('hashchange',route);
+const hot=window.claude?.hot;hot?.snapshot(()=>X);
+const boot=d=>{if(d&&d.view)X={...X,...d};const h=location.hash.slice(1);if(V[h]&&h!==X.view){X.view=h;X.quiz=X.sp=null}draw()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+self.__t={S,B,comp,us,mk,ids,place};
+}
+</script>
+</body>
+</html>

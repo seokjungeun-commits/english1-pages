@@ -3,6 +3,17 @@
 // thumb  = 그 폴더 안의 대표 그림 파일. 없으면 "" 로 두세요.
 const PAGES = [
   {
+    title: "중2 영어 시험 복습",
+    grade: "중2",
+    unit: "7단원 · 8단원",
+    skills: ["단어", "문법(7단원)", "문장 만들기", "읽기"],
+    goal: "추위를 이기는 동물과 가격 비교 이야기를 읽고, 핵심 문장을 스스로 완성할 수 있다.",
+    support: "한 화면에 한 문제, 오답 뒤 힌트와 재도전, 영어 듣기",
+    date: "2026-12",
+    folder: "m2-unit7-8-review",
+    thumb: "thumb.svg"
+  },
+  {
     title: "중1 영어 시험 복습",
     grade: "중1",
     unit: "7단원 · Special Reading 1",

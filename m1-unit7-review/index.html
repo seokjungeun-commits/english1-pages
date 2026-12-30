@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>중1 영어 시험 복습</title>
-<meta name="claude:search" content="중학교 1학년 영어 시험 복습 웹페이지. 미래엔 7단원 The Paran Quiz Show와 Special Reading 1 The World of Picasso의 단어, 문법, 문장 배열, 교과서 읽기 확인, 마무리 점검을 한 문제씩 풀며 복습한다. 주어와 동사로 시작해 덩어리를 붙여 가는 문장 쌓기 연습이 있다. 파란색과 분홍색의 큰 글씨 화면.">
+<meta name="claude:search" content="중학교 1학년 영어 시험 복습 웹페이지. 미래엔 7단원 The Paran Quiz Show와 Special Reading 1 The World of Picasso의 단어, 문법, 문장 배열, 교과서 읽기 확인, 종합 퀴즈를 한 문제씩 풀며 복습한다. 주어와 동사로 시작해 덩어리를 붙여 가는 문장 쌓기 연습이 있다. 파란색과 분홍색의 큰 글씨 화면.">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1630);--ink:light-dark(#17203a,#eef2ff);--sub:light-dark(#505a75,#b4bfdf);--blue:light-dark(#1d4ab8,#8fb0ff);--band:light-dark(#1d4ab8,#16307c);--sky:light-dark(#e6edff,#1b2850);--rose:light-dark(#ffe3dc,#4a2a33);--or:light-dark(#b8430a,#ffab7a);--line:light-dark(#c3cde6,#3a4a7c);--ok:light-dark(#0b6b45,#7fe0b1);--okb:light-dark(#dcf5e8,#12402f);--btn:light-dark(#1d4ab8,#3f68d8)}
@@ -29,7 +29,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--band);display:grid;grid-tem
 nav a{color:#fff;text-decoration:none;text-align:center;padding:12px 0;font-size:17px;border-bottom:5px solid transparent}
 nav a[aria-current]{border-color:#ffb08f;font-weight:700}
 </style>
-<nav aria-label="메뉴"><a href="#home">처음</a><a href="#words">단어</a><a href="#grammar">문법</a><a href="#build">문장</a><a href="#read">읽기</a><a href="#check">점검</a></nav>
+<nav aria-label="메뉴"><a href="#home">처음</a><a href="#words">단어</a><a href="#grammar">문법</a><a href="#build">문장</a><a href="#read">읽기</a><a href="#check">퀴즈</a></nav>
 
 <style>
 .hero{background:var(--band);color:#fff;padding:26px 16px 30px}
@@ -224,7 +224,7 @@ for(const u of['u7','sr']){
 }
 const ids=(u,k,f=()=>1)=>Object.keys(B).filter(i=>(u==='all'||B[i].u===u)&&B[i].k===k&&f(i,B[i]));
 
-/* 저장: 맞힌 문제, 틀린 문제, 완성한 문장, 점검 기록 */
+/* 저장: 맞힌 문제, 틀린 문제, 완성한 문장, 퀴즈 기록 */
 const KEY='m1-exam-review';let D={ok:{},bad:{},done:{},test:{}};
 try{D={...D,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
@@ -273,7 +273,7 @@ const V={
 home(){const nb=Object.keys(D.bad).filter(i=>B[i]).length,row=(h,t,d,k)=>{const[a,n]=pg(X.u,k);return`<li><a href="#${h}"><b>${t}</b><span class="n">${a} / ${n}</span><span class="sub">${d}</span><span class="bar"><i style="width:${a/n*100}%"></i></span></a></li>`};
  return`<h2>${UN[X.u]} 공부 순서</h2><p>하나만 해도 좋아요. 막대가 조금씩 차면 실력이 느는 거예요.</p><ol class="plan">
  ${row('words','단어','읽고, 뜻 고르고, 철자 맞추기','words')}${row('grammar','문법','짧은 설명 보고 문제 풀기','grammar')}${row('build','문장 만들기','주어 + 동사에 말을 하나씩 붙이기','build')}${row('read','읽기','쉬운 글과 해석 보고 내용 확인하기','read')}</ol>
- <div class="row"><a class="go" href="#check">시험 전 마무리 점검</a>${nb?`<button data-a="bad">틀렸던 문제 ${nb}개 다시 풀기</button>`:''}</div><p class="sub">기록은 지금 쓰는 기기에만 남아요.</p>`},
+ <div class="row"><a class="go" href="#check">시험 전 종합 퀴즈</a>${nb?`<button data-a="bad">틀렸던 문제 ${nb}개 다시 풀기</button>`:''}</div><p class="sub">기록은 지금 쓰는 기기에만 남아요.</p>`},
 words(){if(X.sp)return spV();return`<h2>단어</h2>${seg()}<p><b>1.</b> 단어를 누르면 소리가 나요. 소리 내어 따라 읽어요.<br><b>2.</b> 뜻을 가리고 떠올려 본 다음, 아래 문제를 풀어요.</p>
  <div class="row"><button class="go" data-a="qw" data-v="w">뜻 고르기</button><button class="go" data-a="qw" data-v="e">영어 고르기</button><button class="go" data-a="spell">철자 맞추기</button></div>
  <div class="tools"><button data-a="tg" data-v="hk" aria-pressed="${!!X.hk}">뜻 가리기</button><button data-a="tg" data-v="he" aria-pressed="${!!X.he}">영어 가리기</button><button data-a="tg" data-v="slow" aria-pressed="${!!X.slow}">천천히 듣기</button></div>
@@ -302,9 +302,9 @@ read(){const P=R[X.u];if(X.part>=P.length)X.part=0;const p=P[X.part];
  <h3>${X.part+1}. ${p.t}</h3><p>교과서 이야기를 쉬운 영어로 다시 쓴 글이에요. 뜻을 먼저 떠올리고 ‘뜻 보기’로 확인해요.</p>
  <div class="tools"><button data-a="koall">${p.l.every((_,i)=>X.ko[X.u+X.part+i])?'해석 모두 가리기':'해석 모두 보기'}</button><button data-a="tg" data-v="slow" aria-pressed="${!!X.slow}">천천히 듣기</button></div>
  ${p.m?mt:''}<div class="txt">${p.l.map((l,i)=>{const k=X.u+X.part+i;return`<div class="ln"><button class="sp" data-a="say" data-v="${l[0]}" aria-label="문장 듣기">${spk}</button><div><p class="en">${l[0]}</p><div class="ko">${X.ko[k]?l[1]:`<button data-a="ko" data-v="${k}">뜻 보기</button>`}</div></div></div>`}).join('')}</div><p><b>교과서 ${p.pg}쪽</b>도 펴서 소리 내어 읽어 봐요. 시험에는 교과서 문장이 나와요.</p><div class="row"><button class="go" data-a="qr">이 글 문제 풀기 (${p.q.length}문제)</button>${X.part<P.length-1?`<button data-a="part" data-v="${X.part+1}">다음 글 읽기</button>`:''}</div>`},
-check(){const r=D.test[X.scope];return`<h2>마무리 점검</h2><p>단어, 문법, 문장, 읽기가 섞여 나와요. 모두 20문제이고, 할 때마다 문제가 바뀌어요. 한 문제에 한 번만 답할 수 있어요.</p>
+check(){const r=D.test[X.scope];return`<h2>종합 퀴즈</h2><p>단어, 문법, 문장, 읽기가 섞여 나와요. 모두 20문제이고, 할 때마다 문제가 바뀌어요. 한 문제에 한 번만 답할 수 있어요.</p>
  <h3>범위 고르기</h3><div class="tools">${[['all','전체'],['u7','7단원'],['sr','Special Reading 1']].map(s=>`<button data-a="scope" data-v="${s[0]}" aria-pressed="${X.scope===s[0]}">${s[1]}</button>`).join('')}</div>
- <div class="row"><button class="go" data-a="test">점검 시작</button></div>${r?`<p>처음 점수 <b>${r.first}개</b> · 최근 점수 <b>${r.last}개</b> · 최고 점수 <b>${r.best}개</b></p>`:'<p class="sub">첫 점수는 낮아도 괜찮아요. 다음 점수와 비교하려고 보는 거예요.</p>'}`}};
+ <div class="row"><button class="go" data-a="test">퀴즈 시작</button></div>${r?`<p>처음 점수 <b>${r.first}개</b> · 최근 점수 <b>${r.last}개</b> · 최고 점수 <b>${r.best}개</b></p>`:'<p class="sub">첫 점수는 낮아도 괜찮아요. 다음 점수와 비교하려고 보는 거예요.</p>'}`}};
 const mt=`<svg class="mt" viewBox="0 0 400 270" role="img" aria-label="에베레스트산은 해수면 위에서 더 높고, 마우나케아산은 바다 맨 아래부터 재면 더 높다"><rect width="400" height="270" fill="#cfe0ff"/><path d="M210 140 290 12l84 128z" fill="#7d8fbd"/><path d="M0 140h400v130H0z" fill="#3f73de"/><path d="M20 228 106 80l90 148z" fill="#2a3e78"/><path d="M71 140 106 80l36 60z" fill="#c46b45"/><path d="M0 228h400v42H0z" fill="#17275a"/><path d="M0 140h71M142 140h258" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/><g font-family="Andika,Noto Sans KR,sans-serif" font-size="17" font-weight="700" text-anchor="middle"><text x="106" y="70" fill="#17203a">Mauna Kea</text><text x="294" y="120" fill="#fff">Mount Everest</text><text x="304" y="164" fill="#fff">sea level 해수면</text><text x="106" y="254" fill="#fff">bottom 맨 아래</text></g></svg>`;
 const nb=(u,i)=>({i,ph:'step',k:0,t:[],o:S[u][i].s.map(s=>place(s[0],s[2])),a:null});
 const toArr=(b,w)=>{const it=S[X.u][b.i],c=comp(it,it.s.length),t=c.join(' ');b.ph=w?'word':'full';b.a=arr(w?t.split(' '):c,[t,...(it.alt||[])],' ')};
@@ -317,7 +317,7 @@ const spV=()=>{const s=X.sp;if(s.i>=s.list.length)return`<h2>철자 맞추기</h
 
 const draw=(top)=>{document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+X.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('#hero').hidden=X.view!=='home'||!!X.quiz;document.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===X.u));
- app.innerHTML=X.quiz?`<h2 style="font-size:26px">${{home:'다시 풀기',words:'단어',grammar:'문법',read:'읽기',check:'마무리 점검'}[X.view]||'복습'}</h2>`+quizV():V[X.view]();
+ app.innerHTML=X.quiz?`<h2 style="font-size:26px">${{home:'다시 풀기',words:'단어',grammar:'문법',read:'읽기',check:'종합 퀴즈'}[X.view]||'복습'}</h2>`+quizV():V[X.view]();
  if(top)scrollTo(0,0)};
 const start=(list,name,test)=>{X.quiz=mk(list,name,test);draw(1)};
 const act={
@@ -329,7 +329,7 @@ const act={
  ans(v){answer(+v)},next(){const q=X.quiz;q.i++;q.t=[];if(q.i===q.items.length&&q.test===1){const r=D.test[X.scope];q.prev=r?.last;D.test[X.scope]={first:r?r.first:q.right,last:q.right,best:Math.max(r?.best||0,q.right)};save()}},
  quit(){X.quiz=null;draw(1);return 1},again(){start(X.quiz.miss,'틀린 문제 다시');return 1},
  scope(v){X.scope=v},test(){const s=X.scope,t=(k,n)=>{if(s!=='all')return shuf(ids(s,k)).slice(0,n);const h=n/2;return[...shuf(ids('u7',k)).slice(0,Math.ceil(h)),...shuf(ids('sr',k)).slice(0,Math.floor(h))]};
-  const w=t('words',12),seen={},ww=w.filter(i=>{const n=i.replace(/-[we]/,'-');return seen[n]?0:seen[n]=1}).slice(0,6);start([...ww,...t('grammar',5),...t('build',4),...t('read',20-9-ww.length)],'마무리 점검',1);return 1},
+  const w=t('words',12),seen={},ww=w.filter(i=>{const n=i.replace(/-[we]/,'-');return seen[n]?0:seen[n]=1}).slice(0,6);start([...ww,...t('grammar',5),...t('build',4),...t('read',20-9-ww.length)],'종합 퀴즈',1);return 1},
  spell(){X.sp=spNew(shuf(W[X.u].map((_,i)=>i)).slice(0,10));draw(1);return 1},spn(){const s=X.sp,m=s.a.used||s.a.tr?[...s.miss,s.list[s.i]]:s.miss;X.sp=spNew(s.list,s.i+1,m)},spag(){X.sp=spNew(X.sp.miss)},spq(){X.sp=null;draw(1);return 1},saysp(){say(W[X.u][X.sp.list[X.sp.i]][0]);return 1},
  cur(){return X.view==='words'?X.sp.a:X.bd[X.u].a},
  tap(v){const a=act.cur();tap(a,+v);fin(a)},un(v){const a=act.cur();if(!a.ok&&v>=a.keep)a.p.splice(v,1)},hint(){const a=act.cur();hint(a);fin(a)},

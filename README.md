@@ -7,6 +7,7 @@
 - `index.html`: 모음 첫 화면
 - `pages.js`: 페이지 목록
 - `m1-unit7-review/`: 중1 7단원 · Special Reading 1 시험 복습
+- `m2-unit7-8-review/`: 중2 7단원 · 8단원 시험 복습
 
 ## 공개 주소 켜기 (한 번만)
 
